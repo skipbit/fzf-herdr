@@ -48,10 +48,10 @@ teardown() {
   local pid popup_pid
   # For the tests that setup_file skips, bats runs only teardown.
   [[ -e $BATS_FILE_TMPDIR/fzf-runs ]] || return 0
-  # Closing the pipe ends a waiting fzf, so that fzf-herdr ends also when fzf runs in place.
+  # Closing the pipe ends a waiting fzf, so that fzf-herdr ends by itself, also when fzf runs in place.
   exec 7>&-
   if [[ -n ${caller_pid-} ]]; then
-    kill "$caller_pid" 2> /dev/null
+    wait_until gone "$caller_pid" || kill "$caller_pid" 2> /dev/null
     wait "$caller_pid" 2> /dev/null || true
   fi
   # herdr opens one popup at a time, so the popup of this test has to end before the next test.
