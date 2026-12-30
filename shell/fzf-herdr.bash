@@ -11,12 +11,12 @@ unset __fzf_herdr_bin
 [[ -n ${HERDR_ENV-} ]] || return 0
 
 # fzf's key bindings run the command that __fzfcmd prints.
-# The entrypoint, picked by the function of the key binding, sets the title of the popup.
+# The entrypoint, picked by the calling functions, sets the title of the popup.
 __fzfcmd() {
-  case ${FUNCNAME[1]-} in
-    __fzf_history__) echo env FZF_HERDR_ENTRYPOINT=history fzf-herdr ;;
-    __fzf_select__) echo env FZF_HERDR_ENTRYPOINT=files fzf-herdr ;;
-    __fzf_cd__) echo env FZF_HERDR_ENTRYPOINT=directories fzf-herdr ;;
+  case " ${FUNCNAME[*]} " in
+    *" __fzf_history__ "*) echo env FZF_HERDR_ENTRYPOINT=history fzf-herdr ;;
+    *" __fzf_select__ "*) echo env FZF_HERDR_ENTRYPOINT=files fzf-herdr ;;
+    *" __fzf_cd__ "*) echo env FZF_HERDR_ENTRYPOINT=directories fzf-herdr ;;
     *) echo fzf-herdr ;;
   esac
 }
